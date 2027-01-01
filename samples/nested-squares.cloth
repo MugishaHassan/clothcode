@@ -1,0 +1,18 @@
+cloth 6 by 6
+ground black
+
+block steps
+  repeat 3 times
+    square red 92 - step * 30
+    square black 82 - step * 30
+  end
+  square gold 10
+end
+
+block corner
+  diamond gold 60
+  diamond black 40
+end
+
+place steps where (row + column) is even
+place corner where (row + column) is odd

@@ -1,0 +1,19 @@
+cloth 8 by 8
+ground green
+name petal = #f4a6b8
+
+block leaf
+  diamond #8fc27a 100
+  diamond green 64
+end
+
+block flower
+  use leaf
+  circle petal 62
+  diamond white 46
+  circle gold 20
+end
+
+place leaf everywhere
+place flower where row mod 2 is 1 and column mod 2 is 1
+place flower where row mod 2 is 0 and column mod 2 is 0

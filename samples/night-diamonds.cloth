@@ -1,0 +1,17 @@
+cloth 9 by 7
+ground #171c38
+
+block gem
+  diamond purple 100
+  diamond pink 72
+  diamond gold 44
+  diamond white 16
+end
+
+block spark
+  diamond cream 30
+end
+
+place spark everywhere
+place gem where (row + column) mod 4 is 0
+place gem where (row - column) mod 4 is 0

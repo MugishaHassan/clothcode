@@ -1,0 +1,16 @@
+cloth 8 by 6
+ground indigo
+
+block star
+  diamond gold 90
+  circle indigo 44
+  diamond cream 24
+end
+
+block bar
+  stripe brick 30 across
+  stripe cream 8 across
+end
+
+place star where (row + column) is even
+place bar where (row + column) is odd

@@ -1,0 +1,10 @@
+cloth 10 by 8
+ground white
+
+block flag
+  triangle red 100 right
+  square black 24
+end
+
+place flag turned row + column where (row + column) is even
+place flag turned row where (row + column) is odd

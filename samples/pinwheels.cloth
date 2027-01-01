@@ -1,0 +1,13 @@
+cloth 8 by 8
+ground cream
+name sea = #1f5f7a
+
+block blade
+  triangle sea 100 left
+  triangle orange 50 up
+end
+
+place blade where row is odd and column is odd
+place blade turned 1 where row is odd and column is even
+place blade turned 2 where row is even and column is even
+place blade turned 3 where row is even and column is odd

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClothCode</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%2327346b' d='M0 0h10v10H0z'/%3E%3Cpath fill='%23e0a526' d='M5 1l4 4-4 4-4-4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<a class="skip" href="#code">Skip to the program</a>
+
+<header>
+  <h1>ClothCode</h1>
+  <div class="tools">
+    <button type="button" id="share">Share link</button>
+    <button type="button" id="save-svg">Download SVG</button>
+    <button type="button" id="save-png">Download PNG</button>
+    <button type="button" id="words-toggle" aria-expanded="false" aria-controls="words">Word list</button>
+  </div>
+</header>
+
+<noscript><p class="noscript">This page needs JavaScript to draw cloth.</p></noscript>
+
+<main>
+  <section class="table" aria-labelledby="cloth-heading">
+    <h2 id="cloth-heading" class="vh">Your cloth</h2>
+    <figure>
+      <div id="cloth" role="img" aria-label="Cloth"></div>
+      <figcaption id="cloth-note"></figcaption>
+    </figure>
+    <section id="make" aria-labelledby="make-heading">
+      <h2 id="make-heading">Sew it</h2>
+      <p id="make-size"></p>
+      <details id="make-more">
+        <summary>Cutting list</summary>
+        <table>
+          <caption>Sizes are in cm and include the seam. Buy lengths are for cloth 110 cm wide.</caption>
+          <thead><tr><th scope="col">Colour</th><th scope="col">Cut</th><th scope="col">Buy</th></tr></thead>
+          <tbody id="make-rows"></tbody>
+        </table>
+        <p>Cut the ground first. Sew each shape on top, in the order of your program. Buy a little more if your cloth shrinks or has a print to match.</p>
+        <button type="button" id="print">Print cloth and list</button>
+      </details>
+    </section>
+  </section>
+
+  <section class="desk" aria-label="Program">
+    <div class="note">
+      <h2 id="note-title"></h2>
+      <p id="note-text"></p>
+      <p class="actions">
+        <button type="button" id="pick-word" hidden>Select the word</button>
+        <button type="button" id="next-lesson" hidden>Next lesson</button>
+        <button type="button" id="reset" hidden>Start this one again</button>
+        <button type="button" id="undo" hidden>Undo</button>
+        <button type="button" id="back" hidden>Back to my own cloth</button>
+        <button type="button" id="keep" hidden>Keep this as my cloth</button>
+      </p>
+    </div>
+
+    <div class="choose">
+      <label for="lesson">Lessons</label>
+      <select id="lesson"></select>
+      <button type="button" id="open-lesson">Open lesson</button>
+      <label for="sample">Examples</label>
+      <select id="sample"></select>
+      <button type="button" id="open-sample">Open example</button>
+    </div>
+
+    <div id="share-box" hidden>
+      <label for="share-url">Link to this cloth</label>
+      <input id="share-url" type="text" readonly>
+    </div>
+    <p id="status" role="status"></p>
+
+    <label for="code" class="code-label">Program</label>
+    <div class="editor">
+      <div id="gutter" aria-hidden="true"></div>
+      <textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="18" maxlength="20000" aria-describedby="key-help"></textarea>
+    </div>
+    <p id="key-help" class="small">The cloth redraws as you type. Tab moves to the next control.</p>
+
+    <div id="errors" hidden>
+      <h2>Something to fix</h2>
+      <ul id="error-list"></ul>
+    </div>
+    <p id="announce" class="vh" aria-live="polite"></p>
+  </section>
+
+  <aside id="words" aria-labelledby="words-heading" hidden>
+    <h2 id="words-heading" tabindex="-1">Word list</h2>
+    <button type="button" id="words-close">Close word list</button>
+    <dl id="word-list"></dl>
+    <h3>Colours</h3>
+    <p id="colour-list"></p>
+  </aside>
+</main>
+
+<script src="lang/lexer.js"></script>
+<script src="lang/parser.js"></script>
+<script src="lang/run.js"></script>
+<script src="lang/svg.js"></script>
+<script src="lang/cut.js"></script>
+<script src="lang/index.js"></script>
+<script src="app/lessons.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

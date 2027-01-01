@@ -1,0 +1,16 @@
+cloth 7 by 7
+ground teal
+
+block window
+  circle cream 96
+  circle teal 76
+  circle orange 56
+  circle cream 24
+end
+
+block dot
+  circle gold 22
+end
+
+place window where (row + column) is even
+place dot where (row + column) is odd

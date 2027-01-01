@@ -1,0 +1,26 @@
+cloth 12 by 10
+ground #f3ead7
+
+block wide
+  stripe indigo 100 down
+  stripe gold 14 down
+end
+
+block thin
+  stripe brick 24 down
+end
+
+block band
+  stripe teal 60 across
+  stripe cream 10 across
+end
+
+block knot
+  square cream 46
+  square brick 22
+end
+
+place wide where column mod 6 is 1 or column mod 6 is 2
+place thin where column mod 6 is 4 or column mod 6 is 0
+place band where row mod 5 is 3
+place knot where row mod 5 is 3 and (column mod 6 is 4 or column mod 6 is 0)

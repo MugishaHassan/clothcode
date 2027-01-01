@@ -1,0 +1,17 @@
+cloth 11 by 9
+ground brick
+
+block edge
+  fill brown
+  diamond gold 80
+  circle brown 28
+end
+
+block seed
+  circle cream 28
+  circle brick 12
+end
+
+place seed where (row + column) is even
+place edge where row is 1 or row is rows
+place edge where column is 1 or column is columns

@@ -1,0 +1,18 @@
+cloth 9 by 9
+ground #0f3d44
+name foam = #d8efe6
+
+block ring
+  repeat 4 times
+    circle foam 96 - step * 24
+    circle teal 84 - step * 24
+  end
+end
+
+block drop
+  circle orange 40
+  circle foam 16
+end
+
+place ring everywhere
+place drop where (row - 5) * (row - 5) + (column - 5) * (column - 5) is less than 7

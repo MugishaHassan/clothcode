@@ -1,0 +1,16 @@
+cloth 10 by 8
+ground cream
+
+block wedge
+  triangle indigo 100 up
+  triangle blue 60 up
+  triangle cream 24 up
+end
+
+block line
+  stripe brick 16 across
+end
+
+place line everywhere
+place wedge where (row + column) mod 3 is 0
+place wedge turned 2 where (row + column) mod 3 is 1

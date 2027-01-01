@@ -1,0 +1,19 @@
+cloth 12 by 10
+ground white
+name leaf = #3d7a4e
+
+block across
+  stripe leaf 50 across
+end
+
+block down
+  stripe leaf 50 down
+end
+
+block both
+  fill #1f4a30
+end
+
+place across where row is odd
+place down where column is odd
+place both where row is odd and column is odd
